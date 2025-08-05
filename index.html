@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de SAP Cloud ALM (2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/phosphor-icons"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* gray-50 */
+        }
+        .content-section {
+            padding-top: 6rem;
+            margin-top: -6rem;
+        }
+        .sidebar-link.active {
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0c4a6e; /* sky-900 */
+            font-weight: 600;
+        }
+        .prose {
+            max-width: 80ch;
+        }
+        .prose h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb; /* gray-200 */
+        }
+        .prose h3 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 600;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .prose h4 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .prose p, .prose li {
+            color: #374151; /* gray-700 */
+            line-height: 1.75;
+        }
+        .prose a {
+            color: #0284c7; /* sky-600 */
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .prose a:hover {
+            color: #0369a1; /* sky-700 */
+            text-decoration: underline;
+        }
+        .prose table {
+            width: 100%;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-collapse: collapse;
+        }
+        .prose th, .prose td {
+            border: 1px solid #d1d5db; /* gray-300 */
+            padding: 0.75rem 1rem;
+        }
+        .prose th {
+            background-color: #f3f4f6; /* gray-100 */
+            font-weight: 600;
+        }
+        .prose blockquote {
+            border-left: 4px solid #0ea5e9; /* sky-500 */
+            padding-left: 1rem;
+            margin-left: 0;
+            font-style: italic;
+            color: #4b5563; /* gray-600 */
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e5e7eb; /* gray-200 */
+            border-radius: 2px;
+        }
+        .timeline-item .dot {
+            position: absolute;
+            left: 0;
+            transform: translateX(-50%);
+            top: 1rem;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background-color: #0284c7; /* sky-600 */
+            border: 4px solid #f8fafc; /* gray-50 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="flex">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="w-64 h-screen fixed top-0 left-0 bg-white border-r border-gray-200 p-6 flex-col hidden lg:flex">
+            <div class="flex items-center gap-3 mb-8">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#0c4a6e" viewBox="0 0 256 256"><path d="M232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-40,24a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V160A8,8,0,0,0,192,152Zm-32-48a8,8,0,0,0-8,8v64a8,8,0,0,0,16,0V112A8,8,0,0,0,160,104Zm-40,24a8,8,0,0,0-8,8v32a8,8,0,0,0,16,0V136A8,8,0,0,0,120,128Zm-32,8a8,8,0,0,0-8,8v16a8,8,0,0,0,16,0V144A8,8,0,0,0,88,136Zm-40-48a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V96A8,8,0,0,0,48,88Z"></path></svg>
+                <h1 class="text-xl font-bold text-gray-800">SAP Cloud ALM</h1>
+            </div>
+            <nav id="nav-menu" class="flex flex-col gap-2">
+                <a href="#introduccion" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Introducción</a>
+                <a href="#pilares" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Pilares y Áreas</a>
+                <a href="#implementacion" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Implementación</a>
+                <a href="#novedades" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Novedades (Jul 2025)</a>
+                <a href="#operaciones" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Operaciones</a>
+                <a href="#comparativa" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">vs. Solution Manager</a>
+                <a href="#certificacion" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Certificación</a>
+                <a href="#ejercicios" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Ejercicios Prácticos</a>
+                <a href="#recursos" class="sidebar-link px-4 py-2 rounded-md text-gray-600 hover:bg-gray-100">Recursos y FAQ</a>
+            </nav>
+            <div class="mt-auto">
+                <p class="text-xs text-gray-400">&copy; 2025 Guía Maestra. Todos los derechos reservados.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="w-full lg:ml-64 p-6 md:p-12 prose">
+            <header class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-sky-900">Guía Completa de SAP Cloud ALM (2025)</h1>
+                <p class="text-xl text-gray-600 mt-4">La plataforma definitiva para gestionar el ciclo de vida de tus soluciones SAP en la nube e híbridas. Desde la implementación hasta las operaciones.</p>
+            </header>
+
+            <!-- Section: Introducción -->
+            <section id="introduccion" class="content-section">
+                <h2><i class="ph-rocket-launch"></i> Introducción General y Filosofía</h2>
+                <p><strong>SAP Cloud ALM (Application Lifecycle Management)</strong> es la oferta de SAP para la gestión del ciclo de vida de aplicaciones, diseñada específicamente para clientes que utilizan soluciones en la nube. Su filosofía se centra en la simplicidad, la estandarización y la automatización, permitiendo a los equipos de proyecto y operaciones ser más eficientes y entregar valor de negocio de forma más rápida.</p>
+                
+                <h4>¿Quién puede usarlo y cómo se licencia?</h4>
+                <p>El uso de SAP Cloud ALM está incluido en la suscripción de <strong>SAP Enterprise Support, Cloud Editions</strong>. Esto significa que si tienes una solución cloud de SAP (como S/4HANA Cloud, SuccessFactors, Ariba, etc.), ya tienes derecho a usar SAP Cloud ALM sin coste de licencia adicional. El aprovisionamiento se solicita a través del SAP ONE Support Launchpad y suele estar disponible en cuestión de horas.</p>
+
+                <h4>Beneficios Clave</h4>
+                <div class="grid md:grid-cols-3 gap-6 mt-6 not-prose">
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-sky-500">
+                        <h5 class="font-bold text-lg mb-2">Aceleración de Valor</h5>
+                        <p class="text-sm text-gray-600">Utiliza contenido preconfigurado y metodologías ágiles como SAP Activate para guiar las implementaciones, reduciendo tiempos y riesgos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-emerald-500">
+                        <h5 class="font-bold text-lg mb-2">Trazabilidad Completa</h5>
+                        <p class="text-sm text-gray-600">Ofrece una visión 360° desde el requisito de negocio hasta el despliegue en producción, pasando por pruebas y gestión de defectos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md border-l-4 border-amber-500">
+                        <h5 class="font-bold text-lg mb-2">Operaciones Proactivas</h5>
+                        <p class="text-sm text-gray-600">Monitoriza la salud de los procesos de negocio y la integración entre sistemas, detectando anomalías antes de que impacten al usuario.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Pilares y Áreas Funcionales -->
+            <section id="pilares" class="content-section">
+                <h2><i class="ph-circles-four"></i> Pilares y Áreas Funcionales</h2>
+                <p>SAP Cloud ALM se estructura en tres grandes áreas funcionales, soportadas por cuatro pilares transversales que garantizan una gestión integrada.</p>
+                <img src="https://placehold.co/800x400/EBF5FF/1C4B82?text=Arquitectura+de+SAP+Cloud+ALM" alt="[Imagen de la arquitectura de SAP Cloud ALM]" class="w-full rounded-lg shadow-lg my-6">
+
+                <h3>Áreas Funcionales</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Implementación:</strong> Cubre todo el ciclo de vida del proyecto, desde el diseño hasta el despliegue. Incluye gestión de proyectos, requisitos, pruebas, y releases.</li>
+                    <li><strong>Operaciones:</strong> Se enfoca en asegurar que las soluciones desplegadas funcionen de manera óptima. Incluye monitorización, gestión de eventos y alertas, y automatización de operaciones.</li>
+                    <li><strong>Servicio:</strong> Facilita la colaboración con SAP Support, gestionando casos y accediendo a servicios de manera centralizada.</li>
+                </ul>
+
+                <h3>Pilares Fundamentales</h3>
+                <ol class="list-decimal list-inside space-y-2 mt-4">
+                    <li><strong>Metodología:</strong> Basado en <strong>SAP Activate</strong>, proporciona hojas de ruta y contenido preconfigurado para guiar la implementación.</li>
+                    <li><strong>Automatización:</strong> Automatiza tareas repetitivas como la configuración, las pruebas y el despliegue de transportes.</li>
+                    <li><strong>Trabajo en Equipo:</strong> Fomenta la colaboración entre equipos de negocio, TI y partners en una única plataforma.</li>
+                    <li><strong>Integración:</strong> Se integra nativamente con las soluciones cloud de SAP y ofrece APIs para conectar herramientas de terceros.</li>
+                </ol>
+            </section>
+
+            <!-- Section: Funcionalidades de Implementación -->
+            <section id="implementacion" class="content-section">
+                <h2><i class="ph-wrench"></i> Funcionalidades de Implementación</h2>
+                <p>El área de implementación de SAP Cloud ALM está diseñada para gestionar proyectos de forma ágil y transparente.</p>
+
+                <h3>Gestión de Tareas y Requisitos</h3>
+                <p>La gestión de trabajo se organiza jerárquicamente. Puedes definir Requisitos de negocio que se descomponen en User Stories y, a su vez, en Sub-Tasks. También existen Project Tasks para actividades generales del proyecto. Se pueden usar <strong>Story Points</strong> para estimar el esfuerzo.</p>
+                <img src="https://placehold.co/800x450/EBF5FF/1C4B82?text=Vista+de+Gesti%C3%B3n+de+Tareas" alt="[Imagen de la gestión de tareas en Cloud ALM]" class="w-full rounded-lg shadow-lg my-6">
+                <p>Las vistas personalizadas y los filtros avanzados permiten a cada miembro del equipo centrarse en lo que es relevante, ya sea por sprint, por responsable o por estado.</p>
+
+                <h3>Plantillas SAP Activate y Gestión de Alcance</h3>
+                <p>SAP Cloud ALM se integra con el contenido de <strong>SAP Best Practices</strong>. Al iniciar un proyecto, se selecciona una plantilla de SAP Activate (ej. para S/4HANA Cloud, public edition) que carga automáticamente una hoja de ruta con fases, entregables y tareas. Es posible realizar cargas y descargas masivas de tareas mediante hojas de cálculo, facilitando la adaptación a las necesidades del proyecto.</p>
+
+                <h3>Test Management</h3>
+                <p>La gestión de pruebas está totalmente integrada. Los Test Cases se pueden crear manualmente, importar desde el contenido de SAP Best Practices, o cargar masivamente. Cada Test Case puede ser etiquetado (tagging) para una mejor organización y reporte. La ejecución de pruebas (manuales y automáticas) y la gestión de defectos (creados directamente desde un fallo en la prueba) se realizan dentro de la misma herramienta, garantizando la trazabilidad.</p>
+                <img src="https://placehold.co/800x450/EBF5FF/1C4B82?text=Gesti%C3%B3n+de+Pruebas+y+Defectos" alt="[Imagen de la gestión de pruebas en Cloud ALM]" class="w-full rounded-lg shadow-lg my-6">
+
+                <h3>Release & Deployment Management</h3>
+                <p>La aplicación de gestión de releases permite planificar y visualizar el cronograma del proyecto en un <strong>diagrama de Gantt interactivo</strong>. Desde aquí se coordinan los despliegues, definiendo "Deployment Plans" que agrupan transportes y otras actividades. SAP Cloud ALM orquesta el despliegue de transportes a través de los diferentes entornos (desarrollo, calidad, producción), incluso en paisajes complejos con sistemas paralelos.</p>
+            </section>
+            
+            <!-- Section: Novedades (Abril-Julio 2025) -->
+            <section id="novedades" class="content-section">
+                <h2><i class="ph-star"></i> Mejoras Recientes (Top Features Julio 2025)</h2>
+                <p>SAP Cloud ALM evoluciona constantemente con despliegues quincenales. A continuación, se resumen las mejoras más destacadas desplegadas entre abril y julio de 2025.</p>
+                
+                <div class="relative mt-8 timeline">
+                    <!-- Julio 2025 -->
+                    <div class="relative pl-12 pb-8 timeline-item">
+                        <div class="dot"><i class="ph-calendar-check text-white text-xl"></i></div>
+                        <h4 class="font-bold text-sky-800 text-lg">Julio 2025</h4>
+                        <ul class="list-disc list-inside space-y-2 mt-2">
+                            <li><strong>Asignación de Defectos en Features:</strong> Ahora es posible vincular y asignar defectos directamente desde la app "Features", mejorando la trazabilidad.</li>
+                            <li><strong>Cronogramas Custom:</strong> Creación de hitos, sprints y fases personalizadas que no dependen de la plantilla SAP Activate.</li>
+                            <li><strong>Filtros País/Región:</strong> En los diagramas de procesos, se pueden aplicar filtros por localización para visualizar variantes específicas.</li>
+                            <li><strong>Panel Lateral de Trazabilidad:</strong> Un nuevo panel lateral muestra las relaciones entre requisitos, procesos, pruebas y transportes sin salir de la vista actual.</li>
+                            <li><strong>Detección de Anomalías en Mensajes:</strong> El monitor de integración ahora detecta anomalías en el volumen y tiempo de procesamiento de mensajes.</li>
+                            <li><strong>KPIs Custom ABAP:</strong> Posibilidad de definir y monitorizar KPIs personalizados basados en código ABAP en sistemas on-premise conectados.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Mayo 2025 -->
+                    <div class="relative pl-12 pb-8 timeline-item">
+                        <div class="dot"><i class="ph-calendar-check text-white text-xl"></i></div>
+                        <h4 class="font-bold text-sky-800 text-lg">Mayo 2025</h4>
+                        <ul class="list-disc list-inside space-y-2 mt-2">
+                            <li><strong>Eventos de Disponibilidad Planificada:</strong> Se pueden registrar eventos de mantenimiento planificado para evitar falsas alarmas en el monitor de salud.</li>
+                            <li><strong>"Favorites" para Componentes:</strong> Los usuarios pueden marcar componentes (sistemas, servicios) como favoritos para un acceso más rápido en las apps de operaciones.</li>
+                            <li><strong>Tarjeta SAP Readiness Check:</strong> Nueva tarjeta en el Launchpad que integra los resultados del Readiness Check para proyectos de conversión a S/4HANA.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Abril 2025 -->
+                    <div class="relative pl-12 pb-8 timeline-item">
+                        <div class="dot"><i class="ph-calendar-check text-white text-xl"></i></div>
+                        <h4 class="font-bold text-sky-800 text-lg">Abril 2025</h4>
+                        <ul class="list-disc list-inside space-y-2 mt-2">
+                            <li><strong>App "Guided Implementation":</strong> Un nuevo asistente guía a los equipos a través de la configuración y personalización del alcance del proyecto.</li>
+                            <li><strong>Distribución de Requisitos por Release:</strong> Permite asignar requisitos a diferentes releases, facilitando la planificación a largo plazo.</li>
+                            <li><strong>Carga Masiva de Test Cases:</strong> Mejoras en la carga masiva de casos de prueba, incluyendo pasos de prueba detallados.</li>
+                            <li><strong>Edición Masiva de Procesos:</strong> Se pueden editar atributos de múltiples procesos de negocio simultáneamente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Section: Gestión de Operaciones -->
+            <section id="operaciones" class="content-section">
+                <h2><i class="ph-activity"></i> Gestión de Operaciones (Operations)</h2>
+                <p>El pilar de operaciones de SAP Cloud ALM garantiza la continuidad del negocio mediante una monitorización proactiva y centralizada.</p>
+                <img src="https://placehold.co/800x450/EBF5FF/1C4B82?text=Dashboard+de+Operaciones" alt="[Imagen del dashboard de operaciones en Cloud ALM]" class="w-full rounded-lg shadow-lg my-6">
+                
+                <h3>Monitorización 360°</h3>
+                <p>Ofrece una cobertura completa de monitorización para:</p>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Business Process Monitoring:</strong> Supervisa los flujos de negocio de extremo a extremo (ej. Order-to-Cash) y alerta sobre desviaciones o interrupciones.</li>
+                    <li><strong>Integration & Exception Monitoring:</strong> Vigila los flujos de integración entre sistemas (cloud y on-premise), capturando errores y excepciones en un único lugar.</li>
+                    <li><strong>Job & Automation Monitoring:</strong> Monitoriza la ejecución de trabajos programados y bots de automatización.</li>
+                    <li><strong>User & Performance Monitoring:</strong> Analiza el rendimiento de las aplicaciones desde la perspectiva del usuario final.</li>
+                    <li><strong>Health Monitoring:</strong> Supervisa la salud técnica de los sistemas y servicios conectados.</li>
+                </ul>
+
+                <h3>Gestión de Eventos y Alertas Inteligentes</h3>
+                <p>Todos los eventos y alertas se consolidan en un <strong>"Event Inbox" centralizado</strong>. Utilizando IA y machine learning, el sistema puede correlacionar eventos, suprimir ruido y predecir problemas potenciales. Se pueden configurar reglas para automatizar acciones correctivas, como reiniciar un servicio o notificar al equipo responsable, reduciendo la necesidad de intervención manual.</p>
+            </section>
+
+            <!-- Section: Comparativa con SAP Solution Manager -->
+            <section id="comparativa" class="content-section">
+                <h2><i class="ph-arrows-left-right"></i> Comparativa con SAP Solution Manager (SolMan)</h2>
+                <p>Una pregunta común es cómo se compara SAP Cloud ALM con el tradicional SAP Solution Manager. Aunque ambos son herramientas de ALM, tienen enfoques y públicos diferentes.</p>
+
+                <h3>Diferencias Clave</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Criterio</th>
+                            <th>SAP Cloud ALM</th>
+                            <th>SAP Solution Manager (SolMan)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Enfoque Principal</strong></td>
+                            <td>Soluciones Cloud e Híbridas. Estandarizado y listo para usar.</td>
+                            <td>Soluciones On-Premise. Altamente personalizable y complejo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mantenimiento</strong></td>
+                            <td>Gestionado por SAP (SaaS). Actualizaciones quincenales automáticas.</td>
+                            <td>Gestionado por el cliente. Requiere upgrades y mantenimiento.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Licenciamiento</strong></td>
+                            <td>Incluido en Enterprise Support, Cloud Editions.</td>
+                            <td>Requiere soporte Standard o Enterprise. Costes de infraestructura.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Change Request Management (ChaRM)</strong></td>
+                            <td>Funcionalidad básica de gestión de transportes. ChaRM completo en roadmap (2026+).</td>
+                            <td>ChaRM completo y maduro para gestión de cambios complejos.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Futuro</strong></td>
+                            <td>Es la solución estratégica de ALM de SAP.</td>
+                            <td>Fin de mantenimiento principal a finales de 2027.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>¿Es un Reemplazo?</h3>
+                <p>Actualmente, <strong>SAP Cloud ALM no es un reemplazo completo de SolMan</strong>, especialmente para clientes con paisajes on-premise complejos que dependen de funcionalidades como ChaRM o pruebas de rendimiento avanzadas. La estrategia recomendada es una transición gradual. Si estás en S/4HANA Cloud o un entorno híbrido, empezar con Cloud ALM es el camino a seguir.</p>
+                <blockquote>
+                    <p>"So long as SolMan end-of-maintenance is in 2027, Cloud ALM is the future, but it’s not full replacement yet."</p>
+                    <cite>- Opinión de un usuario en Reddit</cite>
+                </blockquote>
+            </section>
+
+            <!-- Section: Certificación -->
+            <section id="certificacion" class="content-section">
+                <h2><i class="ph-seal-check"></i> Certificación SAP Relacionada</h2>
+                <p>Validar tus conocimientos en SAP Cloud ALM y SAP Activate es un gran impulso para tu carrera. La certificación clave es la de <strong>Consultor Asociado en SAP Activate Project Management</strong>.</p>
+
+                <h3>Camino de Certificación</h3>
+                <ol class="list-decimal list-inside space-y-3">
+                    <li>
+                        <strong>Obtener la Certificación Principal (Associate):</strong> El examen (C_ACTIVATE22 o la versión más reciente) valida tus conocimientos en la metodología SAP Activate y cómo se aplica con herramientas como SAP Cloud ALM.
+                    </li>
+                    <li>
+                        <strong>Mantenerse Actualizado (Stay-Current):</strong> Una vez certificado, debes completar evaluaciones "Stay-Current" anuales a través del <strong>SAP Learning Hub</strong> para mantener tu credencial válida. Esto asegura que estás al día con las últimas innovaciones.
+                    </li>
+                    <li>
+                        <strong>Licencia de Examen:</strong> Para realizar el examen, necesitas una suscripción a SAP Learning Hub (que incluye intentos de certificación) o comprar un voucher de examen por separado (CER001 para 1 intento, CER006 para 6 intentos).
+                    </li>
+                </ol>
+
+                <h3>Recursos de Estudio Clave</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Learning Journeys en SAP Learning Hub:</strong> Busca "SAP Cloud ALM for Implementation" y "SAP Cloud ALM for Operations". Estos journeys te guían a través de los cursos y materiales necesarios.</li>
+                    <li><strong>Cursos E-Learning y E-Books:</strong> Los cursos como ACT100, ACT200, y los específicos de Cloud ALM (CALM10, CALM20) son fundamentales.</li>
+                    <li><strong>SAP TechEd Sessions:</strong> Las grabaciones de sesiones como CALM20 y CALM40 ofrecen insights profundos y demos prácticas.</li>
+                    <li><strong>Quizzes y Exámenes de Práctica:</strong> Utiliza los cuestionarios disponibles en Learning Hub para evaluar tu preparación.</li>
+                </ul>
+
+                <h3>Consejos para el Examen</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Enfócate en Escenarios:</strong> El examen no es solo teoría. Muchas preguntas son situacionales ("En un proyecto de tipo X, ¿cuál sería el siguiente paso?").</li>
+                    <li><strong>Entiende la Metodología:</strong> No memorices solo las herramientas. Comprende la filosofía de SAP Activate (Fases, Entregables, Hitos).</li>
+                    <li><strong>Practica, Practica, Practica:</strong> Si tu licencia lo permite, no dudes en usar varios intentos. Analiza tus fallos en cada intento para reforzar áreas débiles.</li>
+                </ul>
+            </section>
+            
+            <!-- Section: Ejercicios Prácticos -->
+            <section id="ejercicios" class="content-section">
+                <h2><i class="ph-chalkboard-teacher"></i> Ejercicios Prácticos Sugeridos</h2>
+                <p>La mejor forma de aprender es haciendo. Te proponemos una serie de ejercicios para que te familiarices con la herramienta.</p>
+                <div class="grid md:grid-cols-2 gap-6 mt-6 not-prose">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h5 class="font-bold text-lg mb-2">1. Crear un Proyecto Guiado</h5>
+                        <p class="text-sm text-gray-600">Inicia un nuevo proyecto, selecciona la plantilla de SAP S/4HANA Cloud y explora la estructura de tareas y fases que se carga automáticamente.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h5 class="font-bold text-lg mb-2">2. Definir un Sprint y Asignar Tareas</h5>
+                        <p class="text-sm text-gray-600">Crea un nuevo Sprint, asigna algunas User Stories y Sub-Tasks a tu usuario y muévelas a través del tablero Kanban (De "To Do" a "In Progress").</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h5 class="font-bold text-lg mb-2">3. Importar y Ejecutar un Test Case</h5>
+                        <p class="text-sm text-gray-600">Descarga la plantilla de carga masiva de Test Cases, añade un caso de prueba simple, impórtalo y simula una ejecución (marcando un paso como fallido para crear un defecto).</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <h5 class="font-bold text-lg mb-2">4. Exportar un PDF de Trazabilidad</h5>
+                        <p class="text-sm text-gray-600">Navega a un Requisito, abre la vista de trazabilidad y utiliza la función de exportación a PDF para generar un reporte completo.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section: Recursos y FAQ -->
+            <section id="recursos" class="content-section">
+                <h2><i class="ph-books"></i> Recursos Adicionales y FAQ</h2>
+                
+                <h3>Enlaces Esenciales</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><a href="https://help.sap.com/docs/cloud-alm" target="_blank">Documentación Oficial - SAP Help Portal</a></li>
+                    <li><a href="https://community.sap.com/topics/cloud-alm" target="_blank">SAP Community Blog para Cloud ALM</a></li>
+                    <li><a href="https://support.sap.com/en/alm/sap-cloud-alm/whats-new.html" target="_blank">Canal de Novedades "What's New"</a></li>
+                    <li><a href="https://blogs.sap.com/2021/09/08/sap-cloud-alm-api-overview/" target="_blank">Guía de APIs de SAP Cloud ALM</a></li>
+                </ul>
+
+                <h3 class="mt-8">Preguntas Frecuentes (FAQ)</h3>
+                <div class="space-y-4">
+                    <div>
+                        <h4 class="font-semibold">¿Necesito instalar algo para usar SAP Cloud ALM?</h4>
+                        <p>No. Es una solución SaaS (Software as a Service). SAP se encarga de todo el aprovisionamiento, mantenimiento y actualizaciones. Solo necesitas un navegador web.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">¿Puedo conectar mis sistemas on-premise?</h4>
+                        <p>Sí. SAP Cloud ALM puede conectarse a sistemas on-premise (como SAP S/4HANA o SAP ERP) a través del SAP Cloud Connector para monitorización y gestión de transportes.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">¿Cuál es el roadmap futuro más allá de 2025?</h4>
+                        <p>El roadmap de SAP se enfoca en fortalecer la paridad de funcionalidades con SolMan en áreas clave. Para 2026-2027, se espera una versión más robusta de la gestión de cambios (similar a ChaRM) y capacidades de monitorización aún más avanzadas para entornos híbridos complejos.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-sky-50 p-8 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold text-sky-900">Mantente Actualizado</h3>
+                    <p class="mt-2 text-gray-600">Suscríbete para recibir un resumen mensual de las nuevas funcionalidades directamente en tu correo.</p>
+                    <form class="mt-6 flex flex-col md:flex-row gap-4 justify-center">
+                        <input type="email" placeholder="tu.correo@empresa.com" class="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        <button type="submit" class="bg-sky-600 text-white font-semibold px-6 py-2 rounded-md hover:bg-sky-700 transition-colors">Suscribirse</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('#nav-menu a');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.3
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // Smooth scroll for sidebar links
+            navLinks.forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
